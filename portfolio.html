@@ -25,6 +25,7 @@ a{color:inherit}
 .name{font-family:var(--num);font-weight:600;font-size:18px;margin:0;letter-spacing:-.01em}
 .contacts{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.contacts .mobile-label{display:none}
 .btn.primary{background:var(--ink);color:var(--card)}
 .hero{padding:72px 0 0}
 .hero-head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin:0 0 40px}
@@ -92,7 +93,43 @@ footer .want{background:#fde68a;color:#111;padding:4px 8px;border-radius:6px;wid
 .end .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:900px){.facts{grid-template-columns:1fr 1fr}.fact:nth-child(3){padding-left:0;border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}
   .grid,.short .row{grid-template-columns:1fr;gap:28px}.path .prow{grid-template-columns:1fr;gap:4px}}
-@media (max-width:640px){.hero-head{flex-direction:column-reverse;gap:20px}.hero .photo{flex:0 0 auto;width:112px;height:112px}.wrap{padding:0 16px}.intro{grid-template-columns:1fr;gap:16px}.hero{padding-top:40px}.facts{grid-template-columns:1fr}.fact,.fact+.fact{padding:20px 0;border-left:0}.fact+.fact{border-top:1px solid var(--line)}.timeline,.criteria-grid,.process{grid-template-columns:1fr}.criterion:nth-child(even){border-left:0}.criterion:nth-child(n+2){border-top:1px solid var(--line)}.p-arrow{transform:rotate(90deg);justify-self:center}.rule-band{flex-direction:column;gap:2px}.end{padding:28px 24px}}
+@media screen and (max-width:640px){
+  .wrap{padding:0 16px;overflow-wrap:anywhere}
+  .top{padding:20px 0;gap:12px}
+  .contacts{width:100%;gap:8px}
+  .btn{padding:10px 12px;min-height:44px}
+  .contacts .btn{display:inline-flex;align-items:center;justify-content:center}
+  .contacts .contact-icon{width:44px;padding:0}
+  .contacts .mobile-label{display:block}
+  .contacts .desktop-label{display:none}
+  .hero{padding-top:28px}
+  .section{padding-top:48px}
+  footer{padding:48px 0 28px}
+  .end{padding:24px 16px;gap:16px}
+  .end p{font-size:18px}
+  .hero-head{flex-direction:column-reverse;gap:16px;margin-bottom:20px}
+  .hero .photo{flex:0 0 auto;width:96px;height:96px}
+  .hero-head .headline{font-size:clamp(24px,6.4vw,36px)}
+  .intro{grid-template-columns:minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5}
+  .story{font-size:16px;line-height:1.5}
+  .story p{margin-bottom:12px}
+  .story .label{margin:22px 0 6px}
+  .quote{padding-left:16px;font-size:17px;line-height:1.5}
+  .short .row p{font-size:16px;line-height:1.5}
+  .facts{grid-template-columns:minmax(0,1fr);margin-top:28px}
+  .fact,.fact+.fact{padding:16px 0;border-left:0;gap:6px}
+  .fact+.fact{border-top:1px solid var(--line)}
+  .case{padding:32px 0}
+  .case h3{margin-bottom:20px}
+  .side .now .k{font-size:clamp(26px,6.5vw,32px)}
+  .side .now .k,.fact .n{white-space:normal}
+  .timeline,.criteria-grid,.process{grid-template-columns:minmax(0,1fr)}
+  .criterion:nth-child(even){border-left:0}
+  .criterion:nth-child(n+2){border-top:1px solid var(--line)}
+  .p-arrow{transform:rotate(90deg);justify-self:center}
+  .rule-band{flex-direction:column;gap:2px}
+}
+.chartbox .chart-hint{display:none}
 
 .chartbox{margin:0 0 32px;padding:18px 18px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .chartbox figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
@@ -101,6 +138,12 @@ footer .want{background:#fde68a;color:#111;padding:4px 8px;border-radius:6px;wid
 .chartbox .dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);background:var(--card);margin-left:8px}
 .chartbox .dot.on{background:var(--accent);margin-left:0}
 .chartbox .chart{width:100%;height:auto;display:block}
+.chart-mobile{display:none}
+@media screen and (max-width:640px){
+  .chartbox{padding:14px 12px}
+  .chartbox .chart-hint,.chart-scroll{display:none}
+  .chartbox .chart-mobile{display:block;width:100%;height:auto}
+}
 .chartbox .ax{font:500 11px var(--font);fill:var(--muted)}
 .chartbox .tg{font-weight:700}
 .chartbox .cn{font:600 11px var(--font);fill:var(--ink)}
@@ -111,7 +154,7 @@ footer .want{background:#fde68a;color:#111;padding:4px 8px;border-radius:6px;wid
 <body>
 
 <div class="wrap">
-  <div class="top"><p class="name">Анна Силина</p><div class="contacts "><a class="btn primary" href="https://t.me/sadorei">Telegram @sadorei</a><a class="btn" href="mailto:kalemn@yandex.ru">kalemn@yandex.ru</a><a class="btn resume" href="https://annasilina.github.io/">Резюме</a></div></div>
+  <div class="top"><p class="name">Анна Силина</p><div class="contacts "><a class="btn primary contact-icon" href="https://t.me/sadorei" aria-label="Telegram: @sadorei"><span class="desktop-label">Telegram @sadorei</span><svg class="mobile-label" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path fill="currentColor" d="M21.7 4.3 18.4 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 6.5c.4-.4-.1-.6-.6-.3L5.8 13.5.9 12c-1.1-.3-1.1-1.1.2-1.6l19.3-7.5c.9-.3 1.6.2 1.3 1.4Z"/></svg></a><a class="btn contact-icon" href="mailto:kalemn@yandex.ru" aria-label="Почта: kalemn@yandex.ru"><span class="desktop-label">kalemn@yandex.ru</span><svg class="mobile-label" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a><a class="btn resume" href="https://annasilina.github.io/"><span class="desktop-label">Резюме</span><span class="mobile-label">CV</span></a></div></div>
   <header class="hero">
     <div class="hero-head">
       <div><p class="kicker">Портфолио</p>
@@ -177,6 +220,8 @@ footer .want{background:#fde68a;color:#111;padding:4px 8px;border-radius:6px;wid
     <div class="story">
       <figure class="chartbox">
           <figcaption><span class="ct">Корреляция отметок на входе в зал с ручным подсчетом, осень 2024</span><span class="lg"><i class="dot on"></i>цель достигнута <i class="dot"></i>ниже цели</span></figcaption>
+          <p class="chart-hint">Прокрутите график вправо, чтобы увидеть все конференции.</p>
+          <div class="chart-scroll" tabindex="0" role="region" aria-label="График по конференциям">
           <svg class="chart" viewBox="0 0 720 250" role="img" aria-label="Корреляция отметок на входе в зал с ручным подсчетом по залам на 10 конференциях осени 2024: на первых конференциях от −0,55 до 0,72, на последних от 0,39 до 0,97 при цели 0,6">
 <line x1="40" x2="712" y1="179.1" y2="179.1" stroke="var(--line)" stroke-width="1"/>
 <text x="32" y="183.1" text-anchor="end" class="ax">−0,5</text>
@@ -240,6 +285,8 @@ footer .want{background:#fde68a;color:#111;padding:4px 8px;border-radius:6px;wid
 <text x="678.4" y="210" text-anchor="middle" class="cn">HolyJS</text>
 <text x="678.4" y="226" text-anchor="middle" class="ax">14 ноя</text>
 </svg>
+          </div>
+          <svg class="chart-mobile" viewBox="0 0 330 410" role="img" aria-label="Корреляция отметок и ручного подсчета по залам на десяти конференциях. Каждая точка — отдельный зал. Цель 0,6."><line x1="266" x2="266" y1="25" y2="382" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="266" y="13" text-anchor="middle" class="ax">цель 0,6</text><text x="0" y="40" class="cn">SmartData</text><line x1="112" x2="316" y1="36" y2="36" stroke="var(--line)"/><circle cx="204.1" cy="33.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>SmartData, 8 сен: 0,122</title></circle><circle cx="213.2" cy="36.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>SmartData, 8 сен: 0,194</title></circle><circle cx="152.7" cy="39.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>SmartData, 8 сен: −0,281</title></circle><text x="0" y="76" class="cn">DotNext</text><line x1="112" x2="316" y1="72" y2="72" stroke="var(--line)"/><circle cx="210.4" cy="69.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>DotNext, 10 сен: 0,172</title></circle><circle cx="233.1" cy="72.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>DotNext, 10 сен: 0,35</title></circle><circle cx="280.3" cy="75.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>DotNext, 10 сен: 0,72</title></circle><text x="0" y="112" class="cn">Flow</text><line x1="112" x2="316" y1="108" y2="108" stroke="var(--line)"/><circle cx="152.2" cy="103.5" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>Flow, 24 сен: −0,285</title></circle><circle cx="242.8" cy="106.5" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>Flow, 24 сен: 0,426</title></circle><circle cx="227.0" cy="109.5" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>Flow, 24 сен: 0,302</title></circle><circle cx="242.2" cy="112.5" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>Flow, 24 сен: 0,421</title></circle><text x="0" y="148" class="cn">PiterPy</text><line x1="112" x2="316" y1="144" y2="144" stroke="var(--line)"/><circle cx="216.4" cy="141.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>PiterPy, 26 сен: 0,219</title></circle><circle cx="268.8" cy="144.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>PiterPy, 26 сен: 0,63</title></circle><circle cx="174.6" cy="147.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>PiterPy, 26 сен: −0,109</title></circle><text x="0" y="184" class="cn">VideoTech</text><line x1="112" x2="316" y1="180" y2="180" stroke="var(--line)"/><circle cx="272.6" cy="177.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>VideoTech, 28 сен: 0,66</title></circle><circle cx="119.0" cy="180.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>VideoTech, 28 сен: −0,545</title></circle><circle cx="131.0" cy="183.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>VideoTech, 28 сен: −0,451</title></circle><text x="0" y="220" class="cn">Joker</text><line x1="112" x2="316" y1="216" y2="216" stroke="var(--line)"/><circle cx="242.0" cy="213.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>Joker, 15 окт: 0,42</title></circle><circle cx="283.1" cy="216.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Joker, 15 окт: 0,742</title></circle><circle cx="313.7" cy="219.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Joker, 15 окт: 0,982</title></circle><text x="0" y="256" class="cn">Heisenbug</text><line x1="112" x2="316" y1="252" y2="252" stroke="var(--line)"/><circle cx="253.5" cy="249.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>Heisenbug, 17 окт: 0,51</title></circle><circle cx="274.4" cy="252.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Heisenbug, 17 окт: 0,674</title></circle><circle cx="312.3" cy="255.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Heisenbug, 17 окт: 0,971</title></circle><text x="0" y="292" class="cn">Mobius</text><line x1="112" x2="316" y1="288" y2="288" stroke="var(--line)"/><circle cx="247.4" cy="285.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>Mobius, 19 окт: 0,462</title></circle><circle cx="289.9" cy="288.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Mobius, 19 окт: 0,795</title></circle><circle cx="308.2" cy="291.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Mobius, 19 окт: 0,939</title></circle><text x="0" y="328" class="cn">DevOops</text><line x1="112" x2="316" y1="324" y2="324" stroke="var(--line)"/><circle cx="292.7" cy="321.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>DevOops, 12 ноя: 0,817</title></circle><circle cx="290.1" cy="324.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>DevOops, 12 ноя: 0,797</title></circle><circle cx="310.6" cy="327.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>DevOops, 12 ноя: 0,958</title></circle><text x="0" y="364" class="cn">HolyJS</text><line x1="112" x2="316" y1="360" y2="360" stroke="var(--line)"/><circle cx="238.4" cy="357.0" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>HolyJS, 14 ноя: 0,391</title></circle><circle cx="311.9" cy="360.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>HolyJS, 14 ноя: 0,968</title></circle><circle cx="302.1" cy="363.0" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>HolyJS, 14 ноя: 0,891</title></circle><text x="124.8" y="403" text-anchor="middle" class="ax">−0,5</text><text x="188.5" y="403" text-anchor="middle" class="ax">0</text><text x="252.2" y="403" text-anchor="middle" class="ax">0,5</text><text x="316.0" y="403" text-anchor="middle" class="ax">1</text></svg>
           <p class="cnote">Каждая точка — один зал. Корреляция показывает, насколько согласованно меняются результаты двух способов подсчета</p>
         </figure>
       
@@ -270,7 +317,7 @@ footer .want{background:#fde68a;color:#111;padding:4px 8px;border-radius:6px;wid
   </div>
 </article>
   </section>
-  <footer><div class="end"><p>Анна Силина · Проджект-менеджер</p><p>Ищу работу проджект-менеджером: удаленно или гибрид в Москве. Рассматриваю проектную работу.</p><div class="contacts "><a class="btn primary" href="https://t.me/sadorei">Telegram @sadorei</a><a class="btn" href="mailto:kalemn@yandex.ru">kalemn@yandex.ru</a><a class="btn resume" href="https://annasilina.github.io/">Резюме</a></div></div></footer>
+  <footer><div class="end"><p>Анна Силина · Проджект-менеджер</p><p>Ищу работу проджект-менеджером: удаленно или гибрид в Москве. Рассматриваю проектную работу.</p><div class="contacts "><a class="btn primary contact-icon" href="https://t.me/sadorei" aria-label="Telegram: @sadorei"><span class="desktop-label">Telegram @sadorei</span><svg class="mobile-label" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path fill="currentColor" d="M21.7 4.3 18.4 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 6.5c.4-.4-.1-.6-.6-.3L5.8 13.5.9 12c-1.1-.3-1.1-1.1.2-1.6l19.3-7.5c.9-.3 1.6.2 1.3 1.4Z"/></svg></a><a class="btn contact-icon" href="mailto:kalemn@yandex.ru" aria-label="Почта: kalemn@yandex.ru"><span class="desktop-label">kalemn@yandex.ru</span><svg class="mobile-label" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a><a class="btn resume" href="https://annasilina.github.io/"><span class="desktop-label">Резюме</span><span class="mobile-label">CV</span></a></div></div></footer>
 </div>
 </body>
 </html>
